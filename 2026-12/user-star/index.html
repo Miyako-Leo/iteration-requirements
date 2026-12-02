@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企业用户星级管理</title>
+  <link rel="stylesheet" href="assets/user-star-demo.css">
+  <script src="assets/user-star-demo.js" defer></script>
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.68a2.12 2.12 0 0 0 1.595 1.16l5.17.755a.53.53 0 0 1 .294.904l-3.738 3.64a2.12 2.12 0 0 0-.611 1.877l.882 5.146a.53.53 0 0 1-.771.56l-4.622-2.43a2.12 2.12 0 0 0-1.974 0l-4.622 2.43a.53.53 0 0 1-.77-.56l.881-5.146a2.12 2.12 0 0 0-.61-1.877L2.15 9.794a.53.53 0 0 1 .294-.904l5.17-.755a2.12 2.12 0 0 0 1.596-1.16z"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.83a2 2 0 0 0-1.42.59l-2.2 2.2a.71.71 0 0 1-1.21-.5V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 9 9 9.75 9.75 0 0 1-6.74-2.74L3 15m0 6v-6h6"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="后台导航">
+      <div class="brand"><svg class="icon" aria-hidden="true"><use href="#icon-folder"/></svg><strong>广材询价</strong><span>后台</span></div>
+      <div class="side-group">
+        <p class="side-heading"><svg class="icon" aria-hidden="true"><use href="#icon-folder"/></svg>统计管理</p>
+        <span class="side-item">账号权益统计</span>
+        <span class="side-item">产品订单台账</span>
+        <span class="side-item">询价消费台账</span>
+        <span class="side-item">客户权益台账</span>
+        <span class="side-item">询价用户条数管理</span>
+        <span class="side-item is-active" aria-current="page">企业用户星级管理</span>
+      </div>
+    </aside>
+    <div class="workarea">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="当前位置"><span>统计管理</span><span aria-hidden="true">/</span><span aria-current="page">企业用户星级管理</span></nav>
+        <div class="session"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg><span>演示账号</span></div>
+      </header>
+      <main class="workspace">
+        <header class="page-title"><h1>企业用户星级管理</h1></header>
+        <form id="filter-form" class="filters">
+          <div class="filter-grid">
+            <label>企业账号<input name="enterprise" placeholder="请输入企业账号"></label>
+            <label>公司名称<input name="company" placeholder="请输入公司名称"></label>
+            <label>登录账号<input name="login" placeholder="请输入登录账号"></label>
+            <label>是否大客户<select name="major"><option value="">全部</option><option value="yes">是</option><option value="no">否</option></select></label>
+          </div>
+          <div id="extra-filters" class="filter-grid extra-filters" hidden>
+            <label>联系人<input name="contact" placeholder="请输入联系人"></label>
+            <label>星级<select name="star"><option value="">全部</option><option value="3">3 星</option><option value="2">2 星</option><option value="1">1 星</option><option value="0">未标记</option></select></label>
+            <label>备注<select name="notes"><option value="">全部</option><option value="company">有企业级备注</option><option value="person">有询价人级备注</option></select></label>
+          </div>
+          <div class="filter-actions">
+            <button id="toggle-filters" class="button text" type="button" aria-controls="extra-filters" aria-expanded="false">更多搜索 <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+            <button class="button secondary" type="reset"><svg class="icon" aria-hidden="true"><use href="#icon-reset"/></svg>重置</button>
+            <button class="button primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>检索</button>
+          </div>
+        </form>
+
+        <div class="toolbar">
+          <div class="toolbar-actions">
+            <button id="open-editor" class="button primary" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-message"/></svg>录入备注</button>
+            <span id="selection-label" class="selection-label"></span>
+          </div>
+          <p id="page-status" class="inline-status" role="status" hidden></p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <colgroup>
+              <col class="col-select"><col class="col-company"><col class="col-enterprise"><col class="col-type"><col class="col-login"><col class="col-contact"><col class="col-notes"><col class="col-star"><col class="col-major"><col class="col-owner"><col class="col-specialist"><col class="col-disabled">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col"><input id="select-all" type="checkbox" aria-label="选择当前列表所有账号"></th>
+                <th scope="col">公司名称</th><th scope="col">企业主账号</th><th scope="col">账号类型</th>
+                <th scope="col">登录账号</th><th scope="col">联系人</th><th scope="col">备注</th>
+                <th scope="col">星级</th><th scope="col">是否大客户</th><th scope="col">关联首响人</th>
+                <th scope="col">客服专员</th><th scope="col">是否禁用</th>
+              </tr>
+            </thead>
+            <tbody id="account-rows"></tbody>
+          </table>
+        </div>
+        <footer class="pagination" aria-label="列表条数"><span id="row-count"></span></footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-title">
+    <header class="dialog-header">
+      <h2 id="edit-title">录入备注</h2>
+      <button id="close-editor" class="button icon-button" type="button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </header>
+    <form id="edit-form">
+      <div class="dialog-body">
+        <dl class="object-summary">
+          <div class="object-item"><dt>当前企业</dt><dd id="edit-enterprise"></dd></div>
+          <div class="object-item"><dt>登录账号</dt><dd id="edit-login"></dd></div>
+        </dl>
+        <fieldset id="star-section" class="edit-section">
+          <legend>用户星级</legend>
+          <div class="field-row">
+            <div class="star-options" aria-label="选择用户星级">
+              <label class="star-option"><input type="radio" name="star" value="1"><span><b aria-hidden="true">★</b> 1 星</span></label>
+              <label class="star-option"><input type="radio" name="star" value="2"><span><b aria-hidden="true">★★</b> 2 星</span></label>
+              <label class="star-option"><input type="radio" name="star" value="3"><span><b aria-hidden="true">★★★</b> 3 星</span></label>
+            </div>
+            <span id="star-scope" class="scope-note">对本企业全部账号生效</span>
+          </div>
+        </fieldset>
+        <fieldset class="edit-section">
+          <legend><label for="enterprise-note">企业级备注</label></legend>
+          <p class="scope-note">适用于本企业下的全部账号</p>
+          <textarea id="enterprise-note" name="enterpriseNote" rows="3" maxlength="1000" placeholder="记录企业统一的报价、交付或对接要求"></textarea>
+          <div class="field-meta"><span id="enterprise-note-count">0 / 1000</span></div>
+        </fieldset>
+        <fieldset id="person-section" class="edit-section">
+          <legend><label for="person-note">询价人级备注</label></legend>
+          <div class="field-row target-row">
+            <div class="target-options" aria-label="询价人备注适用对象">
+              <label class="scope-option"><input type="radio" name="person-scope" value="account" checked><span>当前登录账号</span></label>
+              <label class="scope-option"><input id="specific-person" type="radio" name="person-scope" value="person"><span>单子联系人</span></label>
+            </div>
+            <label id="person-picker" class="person-picker" hidden><span class="sr-only">发单人</span><select id="person-select"></select></label>
+          </div>
+          <p id="person-scope-note" class="scope-note"></p>
+          <textarea id="person-note" name="personNote" rows="3" maxlength="500" placeholder="记录该对象的具体询价要求或沟通方式"></textarea>
+          <div class="field-meta"><span id="person-note-count">0 / 500</span></div>
+        </fieldset>
+      </div>
+      <footer class="dialog-footer">
+        <p id="save-summary" class="save-summary" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button id="cancel-edit" class="button secondary" type="button">取消</button>
+          <button id="save-edit" class="button primary" type="submit" disabled>保存</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>
